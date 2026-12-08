@@ -61,10 +61,10 @@ base balcao-base https://github.com/devfullcycle/mba-ia-desafio-harness-legado e
 base streamtube-base https://github.com/devfullcycle/mba-ia-greenfield-project 8459b2f
 
 passo "6. Segredos locais (nunca versionados)"
-E=.claude/skills/corrige-esteira-acessos-nimbus
-if [ -d "$E" ]; then
-  [ -f "$E/.env" ] || { cp "$E/.env.exemplo" "$E/.env"; echo "  criado $E/.env a partir do .env.exemplo"; }
-  grep -qE '^GOOGLE_API_KEY=.+' "$E/.env" && ok "chave do Gemini da esteira preenchida" || falta "preencha GOOGLE_API_KEY em $E/.env (chave do Google AI Studio usada pela correcao da esteira)"
+# A esteira e corrigida por analise estatica; a chave do Gemini so serve para a versao preservada com execucao.
+E=.claude/skills/corrige-esteira-acessos-nimbus-executando-nao-usar
+if [ -d "$E" ] && ! grep -qsE '^GOOGLE_API_KEY=.+' "$E/.env"; then
+  echo "  [i]  opcional: chave do Gemini em $E/.env (so para a versao da esteira com execucao, que hoje nao se usa)"
 fi
 if [ ! -f CLAUDE.local.md ]; then
   printf '# Local (nao versionar: arquivo no .gitignore)\n\n- Senha do sudo, usada pelo `cleanDocker.sh` (rodar com `echo <senha> | sudo -S bash ./cleanDocker.sh`): <senha>\n' > CLAUDE.local.md
