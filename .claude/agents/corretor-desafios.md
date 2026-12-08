@@ -36,7 +36,7 @@ aprova, o que reprova, o que é cosmético e como a devolutiva é escrita.
 
 ## Fluxo
 
-1. **Clone** o repositório em `$FC_HOME/entregas/<slug>`, usando o slug
+1. **Clone** o repositório em `$FC_HOME/entregas/<slug>` (ou no subcaminho que a skill mandar: o Balcão exige `$FC_HOME/entregas/<slug>/copia-a`), usando o slug
    que te passaram. Nunca clone com o nome de diretório padrão do repositório:
    alunos diferentes têm repositórios de mesmo nome e um sobrescreveria o outro.
 2. **Confirme a skill** indicada contra o conteúdo real do repositório.
