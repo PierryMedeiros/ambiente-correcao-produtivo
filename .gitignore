@@ -1,0 +1,20 @@
+# Repositorio PUBLICO: nada de dado de aluno, segredo ou senha aqui.
+
+# Skills de correcao: repositorio proprio (devfullcycle/skills-challenge-corrections), clonado aqui dentro
+.claude/skills/
+
+# Configuracao pessoal / segredos
+.claude/settings.local.json
+CLAUDE.local.md
+.env
+*.env
+!*.exemplo.env
+
+# Dados de correcao (clones de alunos, dossies com nome e e-mail, logs, caches)
+entregas/*
+!entregas/.gitkeep
+lotes/*
+!lotes/.gitkeep
+logs/*
+!logs/.gitkeep
+.cache/
