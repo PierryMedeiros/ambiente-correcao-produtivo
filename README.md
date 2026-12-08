@@ -63,4 +63,6 @@ git clone https://github.com/devfullcycle/skills-challenge-corrections .claude/s
 | `FC_HOME` | caminho absoluto desta pasta (em `.claude/settings.local.json`, gravado pelo `setup.sh`) | usado por todos os scripts e skills |
 | `FC_DOCKER_SLOTS` | `2` | correções com Docker ao mesmo tempo |
 | `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | `10` | agentes ao mesmo tempo (no máximo 6 práticos, pela regra do `CLAUDE.md`) |
-| `CLAUDE_CODE_SUBAGENT_MODEL` | modelo dos corretores | |
+| `CLAUDE_CODE_SUBAGENT_MODEL` | `claude-sonnet-5-5` | modelo dos corretores (o `model:` do `corretor-desafios.md` vale mais e está igual) |
+| `model` / `effortLevel` | `claude-sonnet-5-5` / `high` | modelo e esforço do orquestrador (a sessão aberta nesta pasta) |
+| `effort:` no `corretor-desafios.md` | `medium` | esforço dos corretores |

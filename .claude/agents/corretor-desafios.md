@@ -1,8 +1,8 @@
 ---
 name: corretor-desafios
 description: Corrige UM desafio de aluno da Full Cycle de ponta a ponta (clone, execução real, verificação dos critérios) usando a skill de correção correspondente como fonte da verdade. Use um agente por desafio quando houver vários desafios para corrigir.
-model: claude-sonnet-5
-effort: max
+model: claude-sonnet-5-5
+effort: medium
 color: cyan
 tools: Bash, Read, Write, Edit, Grep, Glob, Skill, WebFetch
 ---
