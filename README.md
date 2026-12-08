@@ -19,8 +19,7 @@ O `setup.sh` faz tudo o que o clone não traz, e pode ser rodado de novo a qualq
 3. Grava o `FC_HOME` (o caminho desta pasta na sua máquina) em `.claude/settings.local.json`, que fica fora do git. Todos os scripts e skills usam essa variável.
 4. Cria `entregas/`, `lotes/`, `logs/` e `.cache/`.
 5. Monta os caches que as rodadas prontas usam: Playwright 1.65.2 com Chromium, e os repositórios base do Balcão e do StreamTube nos commits certos.
-6. Cria os arquivos de segredo locais, que você precisa preencher:
-   - `.claude/skills/corrige-esteira-acessos-nimbus/.env`: `GOOGLE_API_KEY`, a chave do Google AI Studio usada pela correção da esteira;
+6. Cria o arquivo de segredo local, que você precisa preencher:
    - `CLAUDE.local.md`: a senha do sudo, que o orquestrador usa para rodar o `cleanDocker.sh` no fim do lote.
 
 Termina com `Ambiente pronto` ou com a lista do que falta, marcado com `[!]`.
@@ -62,7 +61,7 @@ git clone https://github.com/devfullcycle/skills-challenge-corrections .claude/s
 |---|---|---|
 | `FC_HOME` | caminho absoluto desta pasta (em `.claude/settings.local.json`, gravado pelo `setup.sh`) | usado por todos os scripts e skills |
 | `FC_DOCKER_SLOTS` | `2` | correções com Docker ao mesmo tempo |
-| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | `10` | agentes ao mesmo tempo (no máximo 6 práticos, pela regra do `CLAUDE.md`) |
+| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | `10` | agentes ao mesmo tempo |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | `claude-sonnet-5-5` | modelo dos corretores (o `model:` do `corretor-desafios.md` vale mais e está igual) |
 | `model` / `effortLevel` | `claude-sonnet-5-5` / `high` | modelo e esforço do orquestrador (a sessão aberta nesta pasta) |
 | `effort:` no `corretor-desafios.md` | `medium` | esforço dos corretores |
