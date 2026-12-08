@@ -160,11 +160,29 @@ abaixo corrompe a correção de outro aluno, em silêncio e sem erro visível.
     reexecutado. Não tente contornar o controlador.
   - **qualquer outro valor**: é o código de saída do seu script, e o log vale.
 
-- **Execute de forma bloqueante e não encerre o turno com execução pendente.**
-  Não mande o script para segundo plano nem delegue a espera a uma tarefa de
-  background para responder antes. Enquanto o script estiver vivo, você ainda
-  está trabalhando: espere, leia o log e só então conclua. Encerrar o turno no
-  meio faz o desafio ser dado como pronto sem dossiê.
+- **Como esperar uma execução (sem laço de espera).** A chamada de shell tem
+  teto de 10 min.
+  - **Execução curta** (cabe com folga em 10 min): rode em primeiro plano e leia
+    o resultado.
+  - **Execução longa** (rodada pronta, fila do slot, lock da porta 8000): rode
+    pela própria ferramenta de shell com `run_in_background`. Quando o processo
+    terminar, você recebe uma notificação. Essa notificação é o único sinal de
+    fim: enquanto ela não chega, siga com a leitura estática ou encerre o turno
+    e aguarde, porque você é retomado quando ela chegar.
+  - **Proibido montar a sua própria espera:**
+    - nada de `until`/`while` com `sleep`;
+    - nada de `tail -f`;
+    - nada de `timeout` em volta da rodada (ele mata a rodada no meio);
+    - nada de `pgrep -f`, `nohup` ou `&` para acompanhar processo.
+  - **Por que é proibido:** um laço desses espera por um marcador que você
+    adivinhou no log. Quando o marcador não aparece, o laço fica vivo para
+    sempre: você parece "rodando" para o orquestrador depois de já ter entregue
+    o dossiê. A rodada pronta pode ficar minutos na fila do slot ou do lock;
+    isso é normal, não é sinal de travamento.
+  - **Antes de entregar o dossiê:** confirme que nenhum shell em background seu
+    continua vivo (a sua rodada já terminou e você leu o log dela). Se sobrou
+    algum, encerre-o pelo PID antes de entregar. Dossiê só depois do fim real
+    da execução, nunca com ela pendente.
 
 - Se precisar de outra rodada (ajustar `.env`, rodar migration antes dos testes),
   repita o ciclo inteiro pelo controlador. Não segure o slot enquanto você lê
