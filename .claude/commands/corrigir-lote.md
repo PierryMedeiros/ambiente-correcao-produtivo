@@ -17,19 +17,19 @@ FLUXO
 
 3. Identifique a skill corrige-* de cada desafio e leia a linha "MODO DE AVALIACAO" dela. Se NÃO existir skill adequada, não delegue e não invente correção nem critério próprio: marque o item como "sem skill disponível" e siga. Isso não é reprovação do aluno.
 
-4. Delegue cada desafio a um subagente do tipo corretor-desafios, um agente por desafio, passando: índice, nome do aluno, projeto e fase, URL do repositório, o slug do diretório de clone (ex.: igor-nginx, sempre único por aluno e desafio; o clone vai em $FC_HOME/entregas/<slug>) e a skill que ele deve usar. Se o nome do repositório divergir do esperado pela skill, avise o agente para confirmar o conteúdo antes de corrigir.
+4. Delegue cada desafio a um subagente do tipo corretor-desafios, um agente por desafio, passando: índice, nome do aluno, projeto e fase, URL do repositório, o slug do diretório de clone (ex.: igor-nginx, sempre único por aluno e desafio; o clone vai em $FC_HOME/entregas/<slug>, ou no subcaminho que a skill mandar: no Balcão é $FC_HOME/entregas/<slug>/copia-a) e a skill que ele deve usar. Se o nome do repositório divergir do esperado pela skill, avise o agente para confirmar o conteúdo antes de corrigir.
 
-- Se a skill tem rodada pronta (pasta corretor/: hoje Catraca, Balcão, StreamTube e esteira), mande o agente seguir a seção "use a rodada pronta" da SKILL e não escrever o próprio script.
-- Passe a cada agente as regras de porta, slot e lock do CLAUDE.md que valem para aquele desafio (faixa de portas exclusiva, FC_DOCKER_SLOTS=1 para Catraca e Balcão, lock da porta 8000 para a esteira).
+- Se a skill tem rodada pronta (pasta corretor/: hoje Catraca, Balcão e StreamTube), mande o agente seguir a seção "use a rodada pronta" da SKILL e não escrever o próprio script. Rodada pronta vai em background pela ferramenta, nunca com timeout em volta: matar a rodada no meio deixa processo órfão segurando slot ou lock.
+- Passe a cada agente as regras de porta, slot e lock do CLAUDE.md que valem para aquele desafio (faixa de portas exclusiva, FC_DOCKER_SLOTS=1 para Catraca e Balcão, lock da porta 8000 para quem usa 8000 fixa).
 
-5. No máximo 10 subagentes ao mesmo tempo, dos quais no máximo 6 práticos (os que executam algo). Os de leitura (skills de análise estática) completam as vagas. Dispare primeiro os mais longos (esteira, Catraca, Balcão, RH, StreamTube) e enfileire o restante.
+5. No máximo 10 subagentes ao mesmo tempo, práticos ou de leitura. Quem protege a máquina são os slots do Docker e os locks de porta, não o número de agentes: um agente prático que espera slot já adianta a leitura da skill e a ficha. Dispare primeiro os mais longos (Catraca, Balcão, RH, StreamTube) e enfileire o restante.
 
 6. Aguarde TODOS terminarem antes de decidir qualquer coisa.
 
 - Notificação de agente não é sinônimo de conclusão. Se um agente retornar sem dossiê, ele não terminou: verifique se ainda há processo dele vivo (ps aux | grep fc-) e espere. Nunca feche um desafio sem dossiê.
 - Se um agente relatar que a execução não aconteceu (controlador de slots retornou 75), redelegue aquele desafio depois que a fila esvaziar.
 - Se um subagente morrer por erro, redelegue uma vez. Se falhar de novo, corrija você mesmo esse item e diga isso no resumo.
-- Se o dossiê vier SEM VEREDITO por indisponibilidade de serviço externo (ex.: Gemini 503/429 na esteira), redelegue uma vez no fim do lote. Se continuar sem veredito, liste o item como pendente, sem devolutiva, e me diga o motivo.
+- Se o dossiê vier SEM VEREDITO por indisponibilidade de serviço externo, redelegue uma vez no fim do lote. Se continuar sem veredito, liste o item como pendente, sem devolutiva, e me diga o motivo.
 
 7. PERSISTA OS DOSSIÊS. Assim que um subagente retornar, grave o dossiê na íntegra, sem resumir, em $FC_HOME/lotes/<lote>/dossies/<índice>-<slug>.md. Depois, escreva as devolutivas lendo esses arquivos em ordem numérica, não da sua memória da conversa. Se algum índice não tiver arquivo, aquele desafio não foi corrigido: resolva antes de fechar. Quando você conferir ou mudar um veredito, acrescente uma nota sua no fim do arquivo do dossiê.
 
