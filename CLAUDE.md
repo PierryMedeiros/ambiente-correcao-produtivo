@@ -8,16 +8,16 @@ Este diretório é o ambiente de correção. O lote começa com `/corrigir-lote`
 |---|---|
 | `.claude/skills/` | Skills `corrige-*`, que são a fonte da verdade de cada correção. É o repositório `devfullcycle/skills-challenge-corrections`, clonado aqui e ignorado por este git: commits das skills são feitos lá dentro, separados. |
 | `.claude/agents/corretor-desafios.md` | Subagente que corrige UMA entrega. |
-| `.claude/settings.json` | `FC_HOME`, `FC_DOCKER_SLOTS=2`, até 10 subagentes, bloqueios de Docker. |
+| `.claude/settings.json` | `FC_DOCKER_SLOTS=2`, até 10 subagentes, bloqueios de Docker. O `FC_HOME` desta máquina fica em `.claude/settings.local.json` (gerado pelo `setup.sh`). |
 | `entregas/<slug>/` | Clones dos alunos (um por correção, nome = slug). |
 | `lotes/<AAAA-MM-DD>-<n>/` | Dossiês na íntegra (`dossies/<índice>-<slug>.md`) e o resumo do lote. Não use `/tmp` para dossiês: o `/tmp` é limpo no reboot. |
 | `/tmp/fc-<slug>/` | Arquivos de trabalho de cada correção (fichas, logs, overrides). Descartáveis. |
 | `scripts/fc-docker-run.sh` | Controlador de slots do Docker. Todo `docker compose` de correção passa por ele. |
 | `scripts/fc-compose-noports.sh`, `scripts/fc-slots-report.sh` | Override sem portas publicadas; relatório de slots (erra máximos e mistura histórico: filtre `logs/fc-slots.tsv` pela janela do lote). |
-| `.cache/` | `fc-playwright` (Playwright + Chromium), `balcao-base`, `streamtube-base`. Compartilhados, nunca apague. |
+| `.cache/` | `fc-playwright` (Playwright + Chromium), `balcao-base`, `streamtube-base`, `images/` (imagem do MinIO). Compartilhados, nunca apague; o `setup.sh` recria. |
 | `cleanDocker.sh` | Zera TODO o Docker da máquina e recria `entregas/`. |
 
-Todo script e toda skill usam `$FC_HOME` (definido no `settings.json`). Nunca escreva caminho absoluto de usuário em skill ou script novo.
+Todo script e toda skill usam `$FC_HOME`. Se ele vier vazio, rode `./setup.sh`. Nunca escreva caminho absoluto de usuário em skill ou script novo.
 
 ## Regras do ambiente
 

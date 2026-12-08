@@ -4,34 +4,32 @@ Ambiente para corrigir em lote os desafios dos alunos da Full Cycle com Claude C
 
 ## Montar do zero
 
+Pré-requisitos da máquina: Linux ou WSL2, Docker (o usuário no grupo `docker`), Node.js LTS, `uv`, Python 3, `jq`, Java (PlantUML da arqueologia), `curl` e o `gh` autenticado (`gh auth login`). Também é preciso ter acesso de leitura ao repositório das skills, `devfullcycle/skills-challenge-corrections`.
+
 ```bash
-cd ~/fullcycle
 git clone https://github.com/PierryMedeiros/ambiente-correcao-produtivo
 cd ambiente-correcao-produtivo
+./setup.sh
+```
 
-# 1. Skills de correção (repositório próprio, ignorado por este git)
+O `setup.sh` faz tudo o que o clone não traz, e pode ser rodado de novo a qualquer momento para conferir o ambiente:
+
+1. Confere os programas acima.
+2. **Clona as skills de correção direto em `.claude/skills/`.** Essa pasta é obrigatória: o Claude Code só reconhece skills de projeto em `.claude/skills/`. As skills são um repositório próprio, ignorado por este git; para atualizá-las, rode `./setup.sh` de novo ou faça `git pull` dentro de `.claude/skills`.
+3. Grava o `FC_HOME` (o caminho desta pasta na sua máquina) em `.claude/settings.local.json`, que fica fora do git. Todos os scripts e skills usam essa variável.
+4. Cria `entregas/`, `lotes/`, `logs/` e `.cache/`.
+5. Monta os caches que as rodadas prontas usam: Playwright 1.65.2 com Chromium, e os repositórios base do Balcão e do StreamTube nos commits certos.
+6. Cria os arquivos de segredo locais, que você precisa preencher:
+   - `.claude/skills/corrige-esteira-acessos-nimbus/.env`: `GOOGLE_API_KEY`, a chave do Google AI Studio usada pela correção da esteira;
+   - `CLAUDE.local.md`: a senha do sudo, que o orquestrador usa para rodar o `cleanDocker.sh` no fim do lote.
+
+Termina com `Ambiente pronto` ou com a lista do que falta, marcado com `[!]`.
+
+Se preferir montar à mão, clone as skills com o destino explícito, para não precisar renomear nada:
+
+```bash
 git clone https://github.com/devfullcycle/skills-challenge-corrections .claude/skills
-
-# 2. Ajuste FC_HOME em .claude/settings.json para o caminho absoluto desta pasta
-
-# 3. Segredos locais (nunca versionados)
-#    - .claude/skills/corrige-esteira-acessos-nimbus/.env  (modelo: .env.exemplo: GOOGLE_API_KEY e MODELO_CORRECAO)
-#    - CLAUDE.local.md com a senha do sudo, usada pelo cleanDocker.sh (ver abaixo)
-
-# 4. Caches compartilhados em .cache/ (as rodadas prontas dependem deles)
-mkdir -p .cache/fc-playwright && (cd .cache/fc-playwright && npm init -y >/dev/null && npm i playwright && npx playwright install chromium)
-git clone https://github.com/devfullcycle/mba-ia-desafio-harness-legado .cache/balcao-base && git -C .cache/balcao-base checkout e515681 && (cd .cache/balcao-base/blackbox && npm ci)
-git clone https://github.com/devfullcycle/mba-ia-greenfield-project .cache/streamtube-base && git -C .cache/streamtube-base checkout 8459b2f
 ```
-
-O `CLAUDE.local.md` é lido pelo Claude Code junto com o `CLAUDE.md`, mas fica fora do git. Exemplo:
-
-```markdown
-# Local (não versionar)
-- Senha do sudo (cleanDocker.sh): <senha>
-```
-
-Pré-requisitos da máquina: Docker, Node.js LTS, `uv`, Python 3, `jq`, `gh` autenticado, Java (PlantUML da arqueologia).
 
 ## Rodar um lote
 
@@ -47,19 +45,22 @@ Pré-requisitos da máquina: Docker, Node.js LTS, `uv`, Python 3, `jq`, `gh` aut
 | `.claude/commands/corrigir-lote.md` | Protocolo do orquestrador | sim |
 | `.claude/agents/corretor-desafios.md` | Subagente corretor | sim |
 | `.claude/settings.json` | Variáveis do ambiente e bloqueios de Docker | sim |
+| `.claude/settings.local.json` | `FC_HOME` desta máquina (gerado pelo `setup.sh`) e permissões pessoais | não |
+| `setup.sh` | Monta e confere o ambiente | sim |
+| `CLAUDE.local.md` | Senha do sudo (gerado pelo `setup.sh`, você preenche) | não |
 | `.claude/skills/` | Skills de correção (repo `skills-challenge-corrections`) | não |
 | `scripts/` | Controlador de slots, override sem portas, relatório | sim |
 | `cleanDocker.sh` | Zera o Docker da máquina e recria `entregas/` | sim |
 | `entregas/` | Clones dos alunos | não |
 | `lotes/` | Dossiês e resumos de cada lote | não |
 | `logs/fc-slots.tsv` | Histórico do controlador de slots | não |
-| `.cache/` | Playwright e repositórios base | não |
+| `.cache/` | Playwright, repositórios base e imagens (gerado pelo `setup.sh`) | não |
 
-## Variáveis (`.claude/settings.json`)
+## Variáveis
 
 | Variável | Valor | Para quê |
 |---|---|---|
-| `FC_HOME` | caminho absoluto desta pasta | usado por todos os scripts e skills |
+| `FC_HOME` | caminho absoluto desta pasta (em `.claude/settings.local.json`, gravado pelo `setup.sh`) | usado por todos os scripts e skills |
 | `FC_DOCKER_SLOTS` | `2` | correções com Docker ao mesmo tempo |
 | `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | `10` | agentes ao mesmo tempo (no máximo 6 práticos, pela regra do `CLAUDE.md`) |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | modelo dos corretores | |
