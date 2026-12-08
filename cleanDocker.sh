@@ -39,10 +39,12 @@ if [ -n "$ids" ]; then sudo docker volume rm $ids; fi
 sudo rm -rf "$BASE/entregas"
 sudo mkdir -p "$BASE/entregas"
 sudo chown -R "${SUDO_USER:-$USER}:${SUDO_USER:-$USER}" "$BASE/entregas"
+# .gitkeep mantem a pasta no git do ambiente
+touch "$BASE/entregas/.gitkeep"
 
 # Checagem final: so sai 0 se o estado desejado existir de fato.
 [ -d "$BASE/entregas" ]            || fail "a pasta entregas nao foi recriada."
-[ -z "$(ls -A "$BASE/entregas")" ] || fail "a pasta entregas nao ficou vazia."
+[ -z "$(ls -A "$BASE/entregas" | grep -vx .gitkeep)" ] || fail "a pasta entregas nao ficou vazia."
 
 n=$(docker ps -aq | wc -l);      [ "$n" -eq 0 ] || fail "ainda ha $n container(s)."
 n=$(docker images -q | wc -l);   [ "$n" -eq 0 ] || fail "ainda ha $n imagem(ns)."
