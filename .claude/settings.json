@@ -1,0 +1,27 @@
+{
+  "env": {
+    "FC_HOME": "/home/pierry/fullcycle/ambiente-correcao-produtivo",
+    "FC_DOCKER_SLOTS": "2",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5",
+    "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "10"
+  },
+  "permissions": {
+    "deny": [
+      "Bash(docker system prune:*)",
+      "Bash(docker volume prune:*)",
+      "Bash(docker volume rm:*)",
+      "Bash(docker image prune:*)",
+      "Bash(docker rmi:*)",
+      "Bash(docker rm:*)",
+      "Bash(docker kill:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(rm -rf /:*)",
+      "Bash(rm -rf ~:*)"
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
+}
