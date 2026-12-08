@@ -72,9 +72,11 @@ if [ ! -f CLAUDE.local.md ]; then
 fi
 grep -qE ':[[:space:]]*<senha>[[:space:]]*$' CLAUDE.local.md && falta "troque <senha> pela senha do sudo em CLAUDE.local.md (o orquestrador usa no fim do lote)" || ok "CLAUDE.local.md com a senha do sudo"
 
-passo "7. Imagem do MinIO (opcional, StreamTube)"
-if docker image inspect bitnamilegacy/minio:latest >/dev/null 2>&1 || [ -f .cache/images/bitnamilegacy-minio-latest.tar ]; then ok "bitnamilegacy/minio disponivel"
-else echo "  [i]  sem bitnamilegacy/minio: so faz falta se o pull do MinIO for negado na correcao do StreamTube; se tiver o .tar, ponha em .cache/images/"; fi
+passo "7. Imagem substituta do MinIO (StreamTube)"
+# minio/minio e quay.io/minio/minio recusam pull; a correcao usa bitnamilegacy/minio quando a imagem do aluno nao baixa.
+if docker image inspect bitnamilegacy/minio:latest >/dev/null 2>&1; then ok "bitnamilegacy/minio presente"
+elif docker pull -q bitnamilegacy/minio:latest >/dev/null 2>&1; then ok "bitnamilegacy/minio baixada"
+else falta "nao consegui baixar bitnamilegacy/minio (a correcao do StreamTube tenta de novo na hora; se falhar, ponha o .tar em .cache/images/)"; fi
 
 echo
 if [ "$PEND" -eq 0 ]; then
