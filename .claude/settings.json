@@ -1,6 +1,5 @@
 {
   "env": {
-    "FC_HOME": "/home/pierry/fullcycle/ambiente-correcao-produtivo",
     "FC_DOCKER_SLOTS": "2",
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5",
     "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "10"
